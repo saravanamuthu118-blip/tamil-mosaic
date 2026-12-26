@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tamil Letter Mosaic Maker - Turn Photos into Tamil Letter Art</title>
+<meta name="claude:search" content="Upload a picture and it is rebuilt as a mosaic of Tamil letter tiles, using all 247 Tamil characters at least once. Big letters fill flat areas and small letters carry the detail. You can download the image and a tile list. Like a photo mosaic or text-art maker for Tamil.">
+<meta name="description" content="Free online Tamil letter mosaic maker. Upload a photo, turn it into art made of all 247 Tamil letters, and download the image.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700&display=swap">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#222;--mute:#777;--line:#e8e3d9;--acc:#d9622b;--ok:#2f8f5b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151412;--card:#201e1b;--ink:#eee9e0;--mute:#9a948a;--line:#33302b;--acc:#f08a55;--ok:#5cc58a;color-scheme:dark}}
+   :root[data-theme="dark"]{--bg:#151412;--card:#201e1b;--ink:#eee9e0;--mute:#9a948a;--line:#33302b;--acc:#f08a55;--ok:#5cc58a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:17px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin-top:10px}
+label span{color:var(--mute);min-width:42px;text-align:right}
+input[type=range],select{flex:1;max-width:55%}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#fff}
+button.g{background:none;color:var(--mute);border:1px solid var(--line)}
+button:disabled{opacity:.6}
+#out{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:none;background:#fff}
+#st{color:var(--mute);font-size:13px;margin-top:8px;min-height:18px}
+#res div{font-size:14px;margin:3px 0}
+.pass{color:var(--ok);font-weight:700}.fail{color:#c0392b;font-weight:700}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+code{font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>Tamil Letter Mosaic Maker</h1>
+<p class="sub">Upload a picture. It is rebuilt from tiles of Tamil letters, using all 247 letters at least once.</p>
+<div class="card">
+<input type="file" id="f" accept="image/*">
+<label>Picture width <input type="range" id="w" min="600" max="1800" step="100" value="1600"><span id="wv">1600</span></label>
+<label>Biggest letter <select id="bg"><option>16</option><option selected>32</option><option>64</option></select></label>
+<label>Smallest letter <select id="sm"><option>4</option><option selected>8</option><option>16</option></select></label>
+<label>Detail (lower = more small letters) <input type="range" id="dt" min="6" max="40" value="12"><span id="dv">12</span></label>
+<label>Tile colour fill <input type="range" id="tf" min="0" max="1" step="0.05" value="0"><span id="tv">0</span></label>
+<label>Output size <select id="sc"><option>1</option><option selected>2</option><option>3</option></select></label>
+<div class="row"><button id="go">Make mosaic</button></div>
+<div id="st"></div>
+</div>
+<canvas id="out"></canvas>
+<div class="card" id="res" style="display:none;margin-top:14px">
+<div class="row"><button id="dpng">Download image</button><button id="dcsv" class="g">Download tile list</button></div>
+<div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r4"></div><div id="r5"></div>
+</div>
+<h2>Turn your photo into Tamil letter art</h2>
+<p class="sub">This free tool makes a photo mosaic from Tamil letters (தமிழ் எழுத்து ஓவியம்). Big letters fill flat areas and small letters show the detail. Your photo stays on your phone and is not uploaded to any server. Pictures with a plain background work best.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var V=Array.from("அஆஇஈஉஊஎஏஐஒஓஔ"),B=Array.from("கஙசஞடணதநபமயரலவழளறன"),
+SG=["","\u0BBE","\u0BBF","\u0BC0","\u0BC1","\u0BC2","\u0BC6","\u0BC7","\u0BC8","\u0BCA","\u0BCB","\u0BCC"],
+GL=V.concat(B.map(function(c){return c+"\u0BCD"}),["ஃ"]);
+B.forEach(function(c){SG.forEach(function(s){GL.push(c+s)})});
+var FONT="700 100px 'Noto Sans Tamil','Nirmala UI','Latha',sans-serif",M={},DEN={},dmin=0,dmax=1,csvText="",sd=247;
+function rnd(){sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296}
+function st(t){$("st").textContent=t}
+function tick(){return new Promise(function(r){setTimeout(r,30)})}
+["w","dt","tf"].forEach(function(i){var m={w:"wv",dt:"dv",tf:"tv"};$(i).oninput=function(){$(m[i]).textContent=this.value}});
+function dg(c,g,X,Y,S){var m=M[g],bw=(m.l+m.r)||1,bh=(m.a+m.d)||1,t=0.94*S,b=Math.min(t/bw,t/bh),
+sx=Math.min(t/bw,b*1.3),sy=Math.min(t/bh,b*1.3);
+c.save();c.translate(X+S/2,Y+S/2);c.scale(sx,sy);c.fillText(g,-(m.r-m.l)/2,-(m.d-m.a)/2);c.restore()}
+async function prep(){
+try{await document.fonts.load("700 100px 'Noto Sans Tamil'","அ")}catch(e){}
+var c=document.createElement("canvas").getContext("2d");c.font=FONT;
+GL.forEach(function(g){var m=c.measureText(g);M[g]={l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent}});
+var oc=document.createElement("canvas");oc.width=oc.height=64;var x=oc.getContext("2d",{willReadFrequently:true});x.font=FONT;x.fillStyle="#fff";
+GL.forEach(function(g){x.clearRect(0,0,64,64);dg(x,g,0,0,64);var d=x.getImageData(0,0,64,64).data,s=0;for(var i=3;i<d.length;i+=4)s+=d[i];DEN[g]=s/(255*4096)});
+var v=GL.map(function(g){return DEN[g]});dmin=Math.min.apply(null,v);dmax=Math.max.apply(null,v)}
+function integ(a,W,H){var I=new Float64Array((W+1)*(H+1));for(var y=0;y<H;y++){var row=0;for(var x=0;x<W;x++){row+=a[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+row}}return I}
+function sat(c,k){var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),o=mx?(mx-Math.min(r,g,b))/mx:0;if(!o)return c;var f=Math.min(1,o*k)/o;
+return [r,g,b].map(function(v){return Math.max(0,255*(mx-(mx-v)*f))})}
+function hex(c){return "#"+c.map(function(v){return ("0"+Math.round(Math.max(0,Math.min(255,v))).toString(16)).slice(-2)}).join("").toUpperCase()}
+function rgb(c){return "rgb("+c.map(function(v){return Math.round(Math.max(0,Math.min(255,v)))}).join(",")+")"}
+async function make(){
+var file=$("f").files[0];if(!file){st("Choose a picture first.");return}
+$("go").disabled=true;st("Preparing the letters…");await tick();
+try{
+if(!DEN["அ"])await prep();
+var img=await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(file)});
+var BIG=+$("bg").value,SM=Math.min(+$("sm").value,BIG),DET=+$("dt").value,TF=+$("tf").value,SC=+$("sc").value,TW=+$("w").value;
+var iw=img.naturalWidth,ih=img.naturalHeight,mx=iw*.045,my=ih*.045,sw=iw-2*mx,sh=ih-2*my;
+var w=Math.max(BIG,Math.floor(TW/BIG)*BIG),h=Math.max(BIG,Math.floor(TW*sh/sw/BIG)*BIG);
+var cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d",{willReadFrequently:true});
+cx.drawImage(img,mx,my,sw,sh,0,0,w,h);
+var px=cx.getImageData(0,0,w,h).data,N=w*h,gray=new Float32Array(N),gsq=new Float32Array(N),subj=new Uint8Array(N);
+var bi=(Math.floor(h*.03)*w+Math.floor(w*.03))*4,bgc=[px[bi],px[bi+1],px[bi+2]];
+for(var i=0;i<N;i++){var j=i*4,g=(px[j]+px[j+1]+px[j+2])/3;gray[i]=g;gsq[i]=g*g;
+subj[i]=Math.max(Math.abs(px[j]-bgc[0]),Math.abs(px[j+1]-bgc[1]),Math.abs(px[j+2]-bgc[2]))>30?1:0}
+function bm(I,x0,y0,x1,y1){x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(w,x1);y1=Math.min(h,y1);var W=w+1;
+return (I[y1*W+x1]-I[y0*W+x1]-I[y1*W+x0]+I[y0*W+x0])/Math.max(1,(x1-x0)*(y1-y0))}
+st("Finding the detail…");await tick();
+var G1=integ(gray,w,h),G2=integ(gsq,w,h),LS=new Float32Array(N),R=10;
+for(var y=0;y<h;y++)for(var x=0;x<w;x++){var m=bm(G1,x-R,y-R,x+R+1,y+R+1),m2=bm(G2,x-R,y-R,x+R+1,y+R+1);LS[y*w+x]=Math.sqrt(Math.max(m2-m*m,0))}
+G1=G2=null;var LSI=integ(LS,w,h),SI=integ(subj,w,h);
+var cells=[];
+function split(x,y,s){var spread=bm(LSI,x,y,x+s,y+s),df=0;
+for(var yy=y;yy<y+s;yy++)for(var xx=x;xx<x+s;xx++)if(gray[yy*w+xx]<70)df++;df/=s*s;
+var busy=spread>DET*Math.sqrt(s/BIG),edge=df>.05&&df<.95&&s>16;
+if(s>SM&&(busy||edge)){var q=s/2;split(x,y,q);split(x+q,y,q);split(x,y+q,q);split(x+q,y+q,q)}else cells.push([x,y,s])}
+for(var y=0;y<h;y+=BIG)for(var x=0;x<w;x+=BIG)split(x,y,BIG);
+var gs=SM;
+for(;;){var gw=w/gs,gh=h/gs,sz=new Int32Array(gw*gh);
+cells.forEach(function(c){for(var yy=c[1]/gs;yy<(c[1]+c[2])/gs;yy++)for(var xx=c[0]/gs;xx<(c[0]+c[2])/gs;xx++)sz[yy*gw+xx]=c[2]});
+var out=[],ch=false;
+cells.forEach(function(c){var x=c[0],y=c[1],s=c[2];
+if(s>gs){var a=x/gs,b=y/gs,n=s/gs,mn=1e9,k;
+for(k=0;k<n;k++){if(a>0)mn=Math.min(mn,sz[(b+k)*gw+a-1]);if(a+n<gw)mn=Math.min(mn,sz[(b+k)*gw+a+n]);if(b>0)mn=Math.min(mn,sz[(b-1)*gw+a+k]);if(b+n<gh)mn=Math.min(mn,sz[(b+n)*gw+a+k])}
+if(mn<s/2){var q=s/2;out.push([x,y,q],[x+q,y,q],[x,y+q,q],[x+q,y+q,q]);ch=true;return}}
+out.push(c)});
+cells=out;if(!ch)break}
+st("Choosing letters for "+cells.length+" tiles…");await tick();
+var plan=[];
+cells.forEach(function(c){var x=c[0],y=c[1],s=c[2],r=0,g=0,b=0,gm=0,dk=0,bk=0,n=s*s;
+for(var yy=y;yy<y+s;yy++)for(var xx=x;xx<x+s;xx++){var i=yy*w+xx,j=i*4;r+=px[j];g+=px[j+1];b+=px[j+2];var gr=gray[i];gm+=gr;if(gr<70)dk++;if(gr<40)bk++}
+var col=[r/n,g/n,b/n];gm/=n;var mid=s/2,cxm=x+mid,cym=y+mid;
+if(bm(SI,cxm-14-mid,cym-14-mid,cxm+14+mid,cym+14+mid)<.08)return;
+var near=Math.max(Math.abs(col[0]-bgc[0]),Math.abs(col[1]-bgc[1]),Math.abs(col[2]-bgc[2]))<40;
+if(near&&bm(SI,cxm-12,cym-12,cxm+12,cym+12)<.5)return;
+plan.push({x:x,y:y,s:s,col:col,d:Math.pow(1-gm/255,.75),o:s<=16&&dk/n>.30,k:bk/n>=.70,g:null,ink:null})});
+if(!plan.length){st("Nothing to draw. Try a picture with a plain background.");$("go").disabled=false;return}
+var ds=plan.map(function(p){return p.d}).sort(function(a,b){return a-b}),lo=ds[Math.floor(ds.length*.03)],hi=ds[Math.floor(ds.length*.97)];
+var use={};GL.forEach(function(g){use[g]=0});
+plan.forEach(function(p){var t=Math.max(0,Math.min(1,(p.d-lo)/Math.max(hi-lo,1e-6)));t=.25+.75*t;if(p.o)t=1;p.d=dmin+t*(dmax-dmin);
+var c=p.col.map(function(v){return Math.min(v*.95,200)});c=sat(c,1.8);if(p.o)c=c.map(function(v){return v*.1});p.ink=c});
+plan.forEach(function(p){var best=null,bs=1e9;
+for(var i=0;i<GL.length;i++){var g=GL[i],sc=Math.abs(DEN[g]-p.d)+.002*use[g]+rnd()*.003;if(sc<bs){bs=sc;best=g}}
+p.g=best;use[best]++});
+var missing=GL.filter(function(g){return use[g]===0});
+missing.forEach(function(g){var com=GL.reduce(function(a,b){return use[b]>use[a]?b:a},GL[0]),cand=null,bd=1e9;
+plan.forEach(function(q){if(q.g===com){var dd=Math.abs(DEN[g]-q.d);if(dd<bd){bd=dd;cand=q}}});
+use[com]--;cand.g=g;use[g]++});
+st("Painting…");await tick();
+var oc=$("out"),W2=w*SC,H2=h*SC;oc.width=W2;oc.height=H2;var ctx=oc.getContext("2d");
+ctx.fillStyle=rgb(bgc);ctx.fillRect(0,0,W2,H2);ctx.font=FONT;ctx.textBaseline="alphabetic";ctx.textAlign="left";
+var lines=["id,character,codepoints,x,y,size,rotation,colour_hex,fill_hex"],sizes={};
+plan.forEach(function(p,i){var X=p.x*SC,Y=p.y*SC,S=p.s*SC,f=null,L=p.ink;
+if(TF>0){f=[0,1,2].map(function(q){return bgc[q]*(1-TF)+p.col[q]*TF});var lum=.299*f[0]+.587*f[1]+.114*f[2],k=.55*(p.o?.6:1);
+L=lum>=110?f.map(function(v){return v*(1-k)}):f.map(function(v){return v+(255-v)*k});ctx.fillStyle=rgb(f);ctx.fillRect(X,Y,S,S)}
+if(p.k){f=[8,8,8];L=[70,70,70];ctx.fillStyle=rgb(f);ctx.fillRect(X,Y,S,S)}
+ctx.fillStyle=rgb(L);dg(ctx,p.g,X,Y,S);
+var cps=Array.from(p.g).map(function(c){return "U+"+("0000"+c.codePointAt(0).toString(16).toUpperCase()).slice(-4)}).join(" ");
+lines.push([i+1,p.g,cps,X,Y,S,0,hex(L),f?hex(f):""].join(","));sizes[p.s]=(sizes[p.s]||0)+1});
+csvText=lines.join("\n");oc.style.display="block";
+var vals=Object.keys(use).map(function(g){return use[g]}).filter(function(v){return v>0}),all=vals.length===GL.length;
+$("res").style.display="block";
+$("r1").textContent="Total tiles: "+plan.length;
+$("r2").textContent="Different letters used: "+vals.length+" of 247";
+$("r3").textContent="Fewest uses: "+Math.min.apply(null,vals)+" | Most uses: "+Math.max.apply(null,vals);
+$("r4").textContent="Tile sizes: "+Object.keys(sizes).map(function(k){return k+"px×"+sizes[k]}).join(", ");
+var r5=$("r5");r5.textContent="";var sp=document.createElement("span");sp.className=all?"pass":"fail";sp.textContent=all?"PASS: all 247 letters present":"FAIL: letters missing";r5.appendChild(sp);
+try{var hb=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(csvText)),hx=Array.from(new Uint8Array(hb)).map(function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
+var cd=document.createElement("div");cd.textContent="Tile list SHA-256: ";var cc=document.createElement("code");cc.textContent=hx;cd.appendChild(cc);r5.appendChild(cd)}catch(e){}
+st("Done.");oc.scrollIntoView({behavior:"smooth"});
+}catch(e){st("Something went wrong. Try a smaller picture width.")}
+$("go").disabled=false}
+$("go").onclick=make;
+var D=null;
+async function save(name,data){if(!D)return;try{await D.save({filename:name,data:data});st("Saved.")}catch(e){st(e&&e.code==="declined"?"Save cancelled.":"Couldn’t save the file here.")}}
+$("dpng").onclick=function(){$("out").toBlob(function(b){if(b)save("tamil-mosaic.png",b);else st("Image too large. Choose a smaller output size.")})};
+$("dcsv").onclick=function(){if(csvText)save("placements.csv",new Blob(["\ufeff"+csvText],{type:"text/csv"}))};
+(async function(){try{if(typeof claude!=="undefined")D=await claude.use("downloads")}catch(e){D=null}
+if(!D)$("dpng").parentNode.style.display="none"})();
+</script>
+</body>
+</html>
