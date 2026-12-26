@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tamil Letter Mosaic Maker - Turn Photos into Tamil Letter Art</title>
-<meta name="claude:search" content="Upload a picture and it is rebuilt as a mosaic of Tamil letter tiles, using all 247 Tamil characters at least once. Big letters fill flat areas and small letters carry the detail. You can download the image and a tile list. Like a photo mosaic or text-art maker for Tamil.">
-<meta name="description" content="Free online Tamil letter mosaic maker. Upload a photo, turn it into art made of all 247 Tamil letters, and download the image.">
+<title>Tamil Mosaic Maker: Photo to Tamil Letter Art (Free)</title>
+<meta name="description" content="Free Tamil mosaic maker. Upload a photo and turn it into art made of all 247 Tamil letters (தமிழ் எழுத்து மொசைக்). Download the image. No sign-up.">
+<link rel="canonical" href="https://saravanamuthu118-blip.github.io/tamil-mosaic/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tamil Mosaic Maker: Photo to Tamil Letter Art (Free)">
+<meta property="og:description" content="Turn any photo into a mosaic made of all 247 Tamil letters. Free, no sign-up, and your photo never leaves your phone.">
+<meta property="og:url" content="https://saravanamuthu118-blip.github.io/tamil-mosaic/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tamil Mosaic Maker","url":"https://saravanamuthu118-blip.github.io/tamil-mosaic/","description":"Free online tool that turns a photo into a mosaic made of Tamil letters.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["en","ta"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700&display=swap">
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#222;--mute:#777;--line:#e8e3d9;--acc:#d9622b;--ok:#2f8f5b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -54,7 +59,11 @@ code{font-size:12px;word-break:break-all}
 <div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r4"></div><div id="r5"></div>
 </div>
 <h2>Turn your photo into Tamil letter art</h2>
-<p class="sub">This free tool makes a photo mosaic from Tamil letters (தமிழ் எழுத்து ஓவியம்). Big letters fill flat areas and small letters show the detail. Your photo stays on your phone and is not uploaded to any server. Pictures with a plain background work best.</p>
+<p class="sub">This free Tamil mosaic maker builds a photo mosaic from Tamil letters (தமிழ் எழுத்து மொசைக்). Big letters fill flat areas and small letters show the detail. Your photo stays on your phone and is not uploaded to any server. Pictures with a plain background work best.</p>
+<h2>How to make a Tamil letter mosaic</h2>
+<ol class="sub"><li>Choose a photo, ideally one with a plain background.</li><li>Pick the picture width and the letter sizes, or keep the defaults.</li><li>Tap Make mosaic and wait a few seconds.</li><li>Tap Download image to save the mosaic, or Download tile list for the position of every letter.</li></ol>
+<h2>Questions</h2>
+<p class="sub"><b>Is it free?</b> Yes. There is no sign-up and no watermark.<br><b>Which letters does it use?</b> All 247 Tamil letters (vowels, consonants, combined letters and the aytham), each used at least once.<br><b>Does it work on a phone?</b> Yes. Use a smaller picture width if it is slow.</p>
 </main>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -165,12 +174,9 @@ st("Done.");oc.scrollIntoView({behavior:"smooth"});
 }catch(e){st("Something went wrong. Try a smaller picture width.")}
 $("go").disabled=false}
 $("go").onclick=make;
-var D=null;
-async function save(name,data){if(!D)return;try{await D.save({filename:name,data:data});st("Saved.")}catch(e){st(e&&e.code==="declined"?"Save cancelled.":"Couldn’t save the file here.")}}
-$("dpng").onclick=function(){$("out").toBlob(function(b){if(b)save("tamil-mosaic.png",b);else st("Image too large. Choose a smaller output size.")})};
-$("dcsv").onclick=function(){if(csvText)save("placements.csv",new Blob(["\ufeff"+csvText],{type:"text/csv"}))};
-(async function(){try{if(typeof claude!=="undefined")D=await claude.use("downloads")}catch(e){D=null}
-if(!D)$("dpng").parentNode.style.display="none"})();
+function dl(name,blob){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},10000);st("Download started: "+name+". If nothing saves, press and hold the picture and choose Save.")}
+$("dpng").onclick=function(){$("out").toBlob(function(b){if(b)dl("tamil-mosaic.png",b);else st("Image too large. Choose a smaller output size.")},"image/png")};
+$("dcsv").onclick=function(){if(csvText)dl("tamil-mosaic-tiles.csv",new Blob(["\ufeff"+csvText],{type:"text/csv;charset=utf-8"}))};
 </script>
 </body>
 </html>
