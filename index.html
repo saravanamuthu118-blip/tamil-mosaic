@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tamil Mosaic Maker: Photo to Tamil Letter Art (Free)</title>
-<meta name="description" content="Free Tamil mosaic maker. Upload a photo and turn it into art made of all 247 Tamil letters (தமிழ் எழுத்து மொசைக்). Download the image. No sign-up.">
+<title>Tamil Mosaic Maker: Photo &amp; Name to Tamil Letter Art (Free)</title>
+<meta name="description" content="Free Tamil mosaic maker. Turn a photo into art made of Tamil letters, or only a name's letters (தமிழ் எழுத்து மொசைக்). Save image or video.">
 <link rel="canonical" href="https://saravanamuthu118-blip.github.io/tamil-mosaic/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tamil Mosaic Maker: Photo to Tamil Letter Art (Free)">
-<meta property="og:description" content="Turn any photo into a mosaic made of all 247 Tamil letters. Free, no sign-up, and your photo never leaves your phone.">
+<meta property="og:title" content="Tamil Mosaic Maker: Photo &amp; Name to Tamil Letter Art (Free)">
+<meta property="og:description" content="Turn any photo into a mosaic of Tamil letters, or use only the letters of a name. Save the image or a reveal video. Free, and your photo never leaves your phone.">
 <meta property="og:url" content="https://saravanamuthu118-blip.github.io/tamil-mosaic/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tamil Mosaic Maker","url":"https://saravanamuthu118-blip.github.io/tamil-mosaic/","description":"Free online tool that turns a photo into a mosaic made of Tamil letters.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["en","ta"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tamil Mosaic Maker","url":"https://saravanamuthu118-blip.github.io/tamil-mosaic/","description":"Free online tool that turns a photo into a mosaic made of Tamil letters, or only the letters of a name, with an animated reveal video.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["en","ta"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700&display=swap">
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#222;--mute:#777;--line:#e8e3d9;--acc:#d9622b;--ok:#2f8f5b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -41,7 +41,7 @@ code{font-size:12px;word-break:break-all}
 <body>
 <main>
 <h1>Tamil Letter Mosaic Maker</h1>
-<p class="sub">Upload a picture. It is rebuilt from tiles of Tamil letters, using all 247 letters at least once.</p>
+<p class="sub">Upload a picture. It is rebuilt from tiles of Tamil letters. Use all 247 letters, or only the letters of a name or word you type.</p>
 <div class="card">
 <input type="file" id="f" accept="image/*">
 <label>Picture width <input type="range" id="w" min="600" max="1800" step="100" value="1600"><span id="wv">1600</span></label>
@@ -50,20 +50,38 @@ code{font-size:12px;word-break:break-all}
 <label>Detail (lower = more small letters) <input type="range" id="dt" min="6" max="40" value="12"><span id="dv">12</span></label>
 <label>Tile colour fill <input type="range" id="tf" min="0" max="1" step="0.05" value="0"><span id="tv">0</span></label>
 <label>Output size <select id="sc"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>Letters to use <select id="lm"><option value="all" selected>All 247 Tamil letters</option><option value="text">Only letters from my text</option></select></label>
+<div id="txw" style="display:none"><input type="text" id="tx" maxlength="60" placeholder="A name, அன்பு, or a short line" style="width:100%;box-sizing:border-box;margin-top:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px"><p class="sub" style="margin:6px 0 0">Only these letters are used for the whole picture. Tile colour fill is raised to help the picture show.</p></div>
 <div class="row"><button id="go">Make mosaic</button></div>
 <div id="st"></div>
 </div>
 <canvas id="out"></canvas>
 <div class="card" id="res" style="display:none;margin-top:14px">
 <div class="row"><button id="dpng">Download image</button><button id="dcsv" class="g">Download tile list</button></div>
+<div class="row"><button id="rbtn" class="g">Make reveal video</button><button id="dvid" style="display:none">Download video</button></div>
+<canvas id="rc" style="display:none;width:100%;height:auto;border-radius:10px;margin-top:10px"></canvas>
+<video id="vp" controls playsinline style="display:none;width:100%;border-radius:10px;margin-top:10px"></video>
 <div id="r1"></div><div id="r2"></div><div id="r3"></div><div id="r4"></div><div id="r5"></div>
 </div>
 <h2>Turn your photo into Tamil letter art</h2>
 <p class="sub">This free Tamil mosaic maker builds a photo mosaic from Tamil letters (தமிழ் எழுத்து மொசைக்). Big letters fill flat areas and small letters show the detail. Your photo stays on your phone and is not uploaded to any server. Pictures with a plain background work best.</p>
 <h2>How to make a Tamil letter mosaic</h2>
 <ol class="sub"><li>Choose a photo, ideally one with a plain background.</li><li>Pick the picture width and the letter sizes, or keep the defaults.</li><li>Tap Make mosaic and wait a few seconds.</li><li>Tap Download image to save the mosaic, or Download tile list for the position of every letter.</li></ol>
+<h2>தமிழ் எழுத்து மொசைக் உருவாக்கி</h2>
+<p class="sub">உங்கள் புகைப்படத்தை 247 தமிழ் எழுத்துகளால் ஆன மொசைக் ஓவியமாக மாற்றுங்கள். இலவசம், பதிவு தேவையில்லை. உங்கள் புகைப்படம் உங்கள் தொலைபேசியிலேயே இருக்கும், எந்த சர்வருக்கும் அனுப்பப்படாது.</p>
 <h2>Questions</h2>
-<p class="sub"><b>Is it free?</b> Yes. There is no sign-up and no watermark.<br><b>Which letters does it use?</b> All 247 Tamil letters (vowels, consonants, combined letters and the aytham), each used at least once.<br><b>Does it work on a phone?</b> Yes. Use a smaller picture width if it is slow.</p>
+<p class="sub"><b>Is it free?</b> Yes. There is no sign-up and no watermark.</p>
+<p class="sub"><b>What is a Tamil letter mosaic?</b> It is a picture rebuilt from tiles that are Tamil letters. From a distance you see your photo, and up close you see the letters.</p>
+<p class="sub"><b>Which letters does it use?</b> All 247 Tamil letters (vowels, consonants, combined letters and the aytham), each used at least once. Or choose "Only letters from my text" to make a name or word mosaic that uses just those letters.</p>
+<p class="sub"><b>What is the reveal video?</b> A short clip where the tiles fill in until your picture appears, made for reels and stories. It is made on your device. If Instagram does not accept the file, convert it to MP4 with a free converter.</p>
+<p class="sub"><b>Which photos work best?</b> A clear subject on a plain background, with good light. Portraits, logos, flags and simple objects look best. Busy backgrounds can look messy.</p>
+<p class="sub"><b>Is my photo uploaded or stored?</b> No. Everything happens inside your browser, and your photo never leaves your device.</p>
+<p class="sub"><b>How do I get a bigger or sharper picture?</b> Raise the picture width and the output size. The image is larger and slower to make, so try a smaller size first on a phone.</p>
+<p class="sub"><b>Why is it slow or does it fail on my phone?</b> Large pictures need a lot of memory. Lower the picture width to 1000 or the output size to 1 and try again.</p>
+<p class="sub"><b>What is the tile list for?</b> It is a spreadsheet file (CSV) with the letter, position, size and colour of every tile. You can use it to check the result or to plan a real mosaic on a wall or floor.</p>
+<p class="sub"><b>Does it work on a phone?</b> Yes. It works in any modern browser on a phone or a computer.</p>
+<p class="sub"><b>Can I use the mosaic for a poster, gift or school project?</b> Yes, for pictures you own or have permission to use.</p>
+<div class="row"><button id="sh" class="g" style="display:none">Share this tool</button></div>
 </main>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -79,23 +97,32 @@ function tick(){return new Promise(function(r){setTimeout(r,30)})}
 function dg(c,g,X,Y,S){var m=M[g],bw=(m.l+m.r)||1,bh=(m.a+m.d)||1,t=0.94*S,b=Math.min(t/bw,t/bh),
 sx=Math.min(t/bw,b*1.3),sy=Math.min(t/bh,b*1.3);
 c.save();c.translate(X+S/2,Y+S/2);c.scale(sx,sy);c.fillText(g,-(m.r-m.l)/2,-(m.d-m.a)/2);c.restore()}
-async function prep(){
-try{await document.fonts.load("700 100px 'Noto Sans Tamil'","அ")}catch(e){}
-var c=document.createElement("canvas").getContext("2d");c.font=FONT;
-GL.forEach(function(g){var m=c.measureText(g);M[g]={l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent}});
-var oc=document.createElement("canvas");oc.width=oc.height=64;var x=oc.getContext("2d",{willReadFrequently:true});x.font=FONT;x.fillStyle="#fff";
-GL.forEach(function(g){x.clearRect(0,0,64,64);dg(x,g,0,0,64);var d=x.getImageData(0,0,64,64).data,s=0;for(var i=3;i<d.length;i+=4)s+=d[i];DEN[g]=s/(255*4096)});
-var v=GL.map(function(g){return DEN[g]});dmin=Math.min.apply(null,v);dmax=Math.max.apply(null,v)}
+var MC=null,OX=null;
+function meas(g){if(M[g])return;
+if(!MC){MC=document.createElement("canvas").getContext("2d");MC.font=FONT;var oc=document.createElement("canvas");oc.width=oc.height=64;OX=oc.getContext("2d",{willReadFrequently:true});OX.font=FONT;OX.fillStyle="#fff"}
+var m=MC.measureText(g);M[g]={l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent};
+OX.clearRect(0,0,64,64);dg(OX,g,0,0,64);var d=OX.getImageData(0,0,64,64).data,t=0;for(var i=3;i<d.length;i+=4)t+=d[i];DEN[g]=t/(255*4096)}
+async function prep(){try{await document.fonts.load("700 100px 'Noto Sans Tamil'","அ")}catch(e){}GL.forEach(meas)}
+function getPool(){if($("lm").value!=="text")return GL.slice();
+var a=$("tx").value.match(/[\u0B80-\u0BFF][\u0BBE-\u0BCD\u0BD7]*|[^\s]/gu)||[],seen={},o=[];a.forEach(function(g){if(!seen[g]){seen[g]=1;o.push(g)}});return o}
 function integ(a,W,H){var I=new Float64Array((W+1)*(H+1));for(var y=0;y<H;y++){var row=0;for(var x=0;x<W;x++){row+=a[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+row}}return I}
 function sat(c,k){var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),o=mx?(mx-Math.min(r,g,b))/mx:0;if(!o)return c;var f=Math.min(1,o*k)/o;
 return [r,g,b].map(function(v){return Math.max(0,255*(mx-(mx-v)*f))})}
 function hex(c){return "#"+c.map(function(v){return ("0"+Math.round(Math.max(0,Math.min(255,v))).toString(16)).slice(-2)}).join("").toUpperCase()}
 function rgb(c){return "rgb("+c.map(function(v){return Math.round(Math.max(0,Math.min(255,v)))}).join(",")+")"}
+var LAST=null,VB=null,VX="webm",VU="";
+function paint(ctx,p,SC,bgc,TF){var X=p.x*SC,Y=p.y*SC,S=p.s*SC,f=null,L=p.ink;
+if(TF>0){f=[0,1,2].map(function(q){return bgc[q]*(1-TF)+p.col[q]*TF});var lum=.299*f[0]+.587*f[1]+.114*f[2],k=.55*(p.o?.6:1);
+L=lum>=110?f.map(function(v){return v*(1-k)}):f.map(function(v){return v+(255-v)*k});ctx.fillStyle=rgb(f);ctx.fillRect(X,Y,S,S)}
+if(p.k){f=[8,8,8];L=[70,70,70];ctx.fillStyle=rgb(f);ctx.fillRect(X,Y,S,S)}
+ctx.fillStyle=rgb(L);dg(ctx,p.g,X,Y,S);return{f:f,L:L,X:X,Y:Y,S:S}}
 async function make(){
 var file=$("f").files[0];if(!file){st("Choose a picture first.");return}
 $("go").disabled=true;st("Preparing the letters…");await tick();
 try{
 if(!DEN["அ"])await prep();
+var P=getPool();if(!P.length){st("Type a name or word first.");$("go").disabled=false;return}
+P.forEach(meas);var pv=P.map(function(g){return DEN[g]});dmin=Math.min.apply(null,pv);dmax=Math.max.apply(null,pv);var TXT=$("lm").value==="text",PEN=TXT?.00002:.002;
 var img=await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(file)});
 var BIG=+$("bg").value,SM=Math.min(+$("sm").value,BIG),DET=+$("dt").value,TF=+$("tf").value,SC=+$("sc").value,TW=+$("w").value;
 var iw=img.naturalWidth,ih=img.naturalHeight,mx=iw*.045,my=ih*.045,sw=iw-2*mx,sh=ih-2*my;
@@ -139,35 +166,31 @@ if(near&&bm(SI,cxm-12,cym-12,cxm+12,cym+12)<.5)return;
 plan.push({x:x,y:y,s:s,col:col,d:Math.pow(1-gm/255,.75),o:s<=16&&dk/n>.30,k:bk/n>=.70,g:null,ink:null})});
 if(!plan.length){st("Nothing to draw. Try a picture with a plain background.");$("go").disabled=false;return}
 var ds=plan.map(function(p){return p.d}).sort(function(a,b){return a-b}),lo=ds[Math.floor(ds.length*.03)],hi=ds[Math.floor(ds.length*.97)];
-var use={};GL.forEach(function(g){use[g]=0});
+var use={};P.forEach(function(g){use[g]=0});
 plan.forEach(function(p){var t=Math.max(0,Math.min(1,(p.d-lo)/Math.max(hi-lo,1e-6)));t=.25+.75*t;if(p.o)t=1;p.d=dmin+t*(dmax-dmin);
 var c=p.col.map(function(v){return Math.min(v*.95,200)});c=sat(c,1.8);if(p.o)c=c.map(function(v){return v*.1});p.ink=c});
 plan.forEach(function(p){var best=null,bs=1e9;
-for(var i=0;i<GL.length;i++){var g=GL[i],sc=Math.abs(DEN[g]-p.d)+.002*use[g]+rnd()*.003;if(sc<bs){bs=sc;best=g}}
+for(var i=0;i<P.length;i++){var g=P[i],sc=Math.abs(DEN[g]-p.d)+PEN*use[g]+rnd()*.003;if(sc<bs){bs=sc;best=g}}
 p.g=best;use[best]++});
-var missing=GL.filter(function(g){return use[g]===0});
-missing.forEach(function(g){var com=GL.reduce(function(a,b){return use[b]>use[a]?b:a},GL[0]),cand=null,bd=1e9;
+var missing=plan.length>=P.length?P.filter(function(g){return use[g]===0}):[];
+missing.forEach(function(g){var com=P.reduce(function(a,b){return use[b]>use[a]?b:a},P[0]),cand=null,bd=1e9;
 plan.forEach(function(q){if(q.g===com){var dd=Math.abs(DEN[g]-q.d);if(dd<bd){bd=dd;cand=q}}});
 use[com]--;cand.g=g;use[g]++});
 st("Painting…");await tick();
 var oc=$("out"),W2=w*SC,H2=h*SC;oc.width=W2;oc.height=H2;var ctx=oc.getContext("2d");
 ctx.fillStyle=rgb(bgc);ctx.fillRect(0,0,W2,H2);ctx.font=FONT;ctx.textBaseline="alphabetic";ctx.textAlign="left";
 var lines=["id,character,codepoints,x,y,size,rotation,colour_hex,fill_hex"],sizes={};
-plan.forEach(function(p,i){var X=p.x*SC,Y=p.y*SC,S=p.s*SC,f=null,L=p.ink;
-if(TF>0){f=[0,1,2].map(function(q){return bgc[q]*(1-TF)+p.col[q]*TF});var lum=.299*f[0]+.587*f[1]+.114*f[2],k=.55*(p.o?.6:1);
-L=lum>=110?f.map(function(v){return v*(1-k)}):f.map(function(v){return v+(255-v)*k});ctx.fillStyle=rgb(f);ctx.fillRect(X,Y,S,S)}
-if(p.k){f=[8,8,8];L=[70,70,70];ctx.fillStyle=rgb(f);ctx.fillRect(X,Y,S,S)}
-ctx.fillStyle=rgb(L);dg(ctx,p.g,X,Y,S);
+plan.forEach(function(p,i){var q=paint(ctx,p,SC,bgc,TF),X=q.X,Y=q.Y,S=q.S,f=q.f,L=q.L;
 var cps=Array.from(p.g).map(function(c){return "U+"+("0000"+c.codePointAt(0).toString(16).toUpperCase()).slice(-4)}).join(" ");
 lines.push([i+1,p.g,cps,X,Y,S,0,hex(L),f?hex(f):""].join(","));sizes[p.s]=(sizes[p.s]||0)+1});
-csvText=lines.join("\n");oc.style.display="block";
-var vals=Object.keys(use).map(function(g){return use[g]}).filter(function(v){return v>0}),all=vals.length===GL.length;
+csvText=lines.join("\n");oc.style.display="block";LAST={plan:plan,w:w,h:h,bgc:bgc,TF:TF};$("vp").style.display="none";$("dvid").style.display="none";$("rc").style.display="none";
+var vals=Object.keys(use).map(function(g){return use[g]}).filter(function(v){return v>0}),all=vals.length===P.length;
 $("res").style.display="block";
 $("r1").textContent="Total tiles: "+plan.length;
-$("r2").textContent="Different letters used: "+vals.length+" of 247";
+$("r2").textContent="Different letters used: "+vals.length+" of "+P.length;
 $("r3").textContent="Fewest uses: "+Math.min.apply(null,vals)+" | Most uses: "+Math.max.apply(null,vals);
 $("r4").textContent="Tile sizes: "+Object.keys(sizes).map(function(k){return k+"px×"+sizes[k]}).join(", ");
-var r5=$("r5");r5.textContent="";var sp=document.createElement("span");sp.className=all?"pass":"fail";sp.textContent=all?"PASS: all 247 letters present":"FAIL: letters missing";r5.appendChild(sp);
+var r5=$("r5");r5.textContent="";var sp=document.createElement("span");sp.className=all?"pass":"fail";sp.textContent=all?"PASS: all "+P.length+" letters present":"FAIL: letters missing";r5.appendChild(sp);
 try{var hb=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(csvText)),hx=Array.from(new Uint8Array(hb)).map(function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
 var cd=document.createElement("div");cd.textContent="Tile list SHA-256: ";var cc=document.createElement("code");cc.textContent=hx;cd.appendChild(cc);r5.appendChild(cd)}catch(e){}
 st("Done.");oc.scrollIntoView({behavior:"smooth"});
@@ -177,6 +200,39 @@ $("go").onclick=make;
 function dl(name,blob){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},10000);st("Download started: "+name+". If nothing saves, press and hold the picture and choose Save.")}
 $("dpng").onclick=function(){$("out").toBlob(function(b){if(b)dl("tamil-mosaic.png",b);else st("Image too large. Choose a smaller output size.")},"image/png")};
 $("dcsv").onclick=function(){if(csvText)dl("tamil-mosaic-tiles.csv",new Blob(["\ufeff"+csvText],{type:"text/csv;charset=utf-8"}))};
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function reveal(){
+if(!LAST){st("Make a mosaic first.");return}
+if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){st("Video is not supported in this browser. Try Chrome.");return}
+var mt=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+if(!mt){st("Video is not supported in this browser. Try Chrome.");return}
+var L=LAST;$("rbtn").disabled=true;$("dvid").style.display="none";$("vp").style.display="none";
+try{
+var RS=Math.min(1,1080/Math.max(L.w,L.h)),rw=Math.max(2,Math.round(L.w*RS/2)*2),rh=Math.max(2,Math.round(L.h*RS/2)*2),rc=$("rc");
+rc.width=rw;rc.height=rh;rc.style.display="block";var c=rc.getContext("2d");
+c.fillStyle=rgb(L.bgc);c.fillRect(0,0,rw,rh);c.font=FONT;c.textBaseline="alphabetic";c.textAlign="left";
+var ord=L.plan.slice(),i,j,t;for(i=ord.length-1;i>0;i--){j=Math.floor(rnd()*(i+1));t=ord[i];ord[i]=ord[j];ord[j]=t}
+ord.sort(function(a,b){return b.s-a.s});
+var N=ord.length,T=7000,chunks=[],rec=new MediaRecorder(rc.captureStream(30),{mimeType:mt,videoBitsPerSecond:4000000});
+rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+var stopped=new Promise(function(r){rec.onstop=r});rec.start(250);st("Recording the reveal…");
+var drawn=0,t0=performance.now();
+await new Promise(function(done){(function step(now){var el=now-t0,tgt=Math.min(N,Math.ceil(N*Math.min(1,el/T)));
+while(drawn<tgt){paint(c,ord[drawn],RS,L.bgc,L.TF);drawn++}
+if(drawn>0)paint(c,ord[drawn-1],RS,L.bgc,L.TF);
+if(el<T+1500)requestAnimationFrame(step);else done()})(t0)});
+rec.stop();await stopped;
+if(VU)URL.revokeObjectURL(VU);
+VB=new Blob(chunks,{type:mt.split(";")[0]});VX=mt.indexOf("mp4")>-1?"mp4":"webm";VU=URL.createObjectURL(VB);
+var vp=$("vp");vp.src=VU;vp.style.display="block";$("dvid").style.display="";rc.style.display="none";
+st("Video ready. Tap Download video."+(VX==="webm"?" If Instagram rejects it, convert it to MP4 with a free converter.":""))
+}catch(e){st("Could not make the video here. Try Chrome on a computer or phone.")}
+$("rbtn").disabled=false}
+$("rbtn").onclick=reveal;
+$("dvid").onclick=function(){if(VB)dl("tamil-mosaic-reveal."+VX,VB)};
+$("lm").onchange=function(){var t=this.value==="text";$("txw").style.display=t?"block":"none";$("tf").value=t?.6:0;$("tv").textContent=t?"0.6":"0";if(t)$("tx").focus()};
+if(navigator.share){$("sh").style.display="";$("sh").onclick=function(){navigator.share({title:document.title,url:location.href}).catch(function(){})}}
 </script>
 </body>
 </html>
+
