@@ -37,8 +37,25 @@ button:disabled{opacity:.6}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 code{font-size:12px;word-break:break-all}
 </style>
+<style>
+:root{--bg:#fdf3e1;--card:#fffaf0;--ink:#3b1f16;--mute:#7d5f4a;--line:#d9a441;--acc:#9b1c31}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0f10;--card:#2a1718;--ink:#f8e9cf;--mute:#c3a78a;--line:#a87a2c;--acc:#c0344a}}
+:root[data-theme="dark"]{--bg:#1c0f10;--card:#2a1718;--ink:#f8e9cf;--mute:#c3a78a;--line:#a87a2c;--acc:#c0344a}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2760%27%20height%3D%2760%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c8902e%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M30%206Q34%2026%2054%2030Q34%2034%2030%2054Q26%2034%206%2030Q26%2026%2030%206Z%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2730%27%20r%3D%275%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23c8902e%27%20fill-opacity%3D%27.35%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%270%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2760%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%272%27/%3E%3C/g%3E%3C/svg%3E")}
+.thoranam{height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2746%27%3E%3Cpath%20d%3D%27M0%206Q24%2014%2048%206%27%20stroke%3D%27%238a5a12%27%20stroke-width%3D%272%27%20fill%3D%27none%27/%3E%3Cpath%20d%3D%27M12%209C3%2018%205%2032%2012%2042C19%2032%2021%2018%2012%209Z%27%20fill%3D%27%232f7d32%27/%3E%3Cpath%20d%3D%27M12%2011V38%27%20stroke%3D%27%23a5d66f%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2715%27%20r%3D%278%27%20fill%3D%27%23f59e0b%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2715%27%20r%3D%274%27%20fill%3D%27%23fcd34d%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2728%27%20r%3D%275%27%20fill%3D%27%23ea580c%27/%3E%3C/svg%3E") repeat-x}
+h1{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:'Noto Sans Tamil',Georgia,serif;color:var(--acc)}
+h1::before,h1::after{content:"";flex:none;width:28px;height:56px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2080%27%3E%3Cpath%20d%3D%27M20%202C27%2012%2026%2020%2020%2022C14%2020%2013%2012%2020%202Z%27%20fill%3D%27%23f97316%27/%3E%3Cpath%20d%3D%27M20%2010C23%2015%2023%2019%2020%2020C17%2019%2017%2015%2020%2010Z%27%20fill%3D%27%23fde047%27/%3E%3Cg%20fill%3D%27%23c8902e%27%3E%3Cpath%20d%3D%27M5%2024Q20%2040%2035%2024Z%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2733%27%20width%3D%276%27%20height%3D%2734%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2743%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2757%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M7%2076Q20%2058%2033%2076Z%27/%3E%3Crect%20x%3D%275%27%20y%3D%2775%27%20width%3D%2730%27%20height%3D%274%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+h1+.sub{text-align:center}
+h2{font-family:'Noto Sans Tamil',Georgia,serif;color:var(--acc);border-bottom:3px double var(--line);padding-bottom:4px}
+.card{border:2px solid var(--line);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line),0 4px 14px #0002}
+button{background:linear-gradient(#b4233c,#7e1428);color:#ffe9b0;border:1px solid #e0b14a;border-radius:22px;font-weight:700}
+button.g{background:var(--card);color:var(--ink)}
+input[type=range]{accent-color:var(--acc)}
+</style>
 </head>
 <body>
+<div class="thoranam" aria-hidden="true"></div>
+<div style="text-align:center;padding:10px 14px 0"><a href="https://www.instagram.com/afm_saravana/" target="_blank" rel="noopener me" style="display:inline-block;padding:9px 18px;border-radius:22px;border:1px solid #e0b14a;background:linear-gradient(90deg,#7e1428,#b4233c,#c97a12);color:#ffe9b0;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 3px 10px #0003">✨ IG · @afm_saravana · Follow</a></div>
 <main>
 <h1>Tamil Letter Mosaic Maker</h1>
 <p class="sub">Upload a picture. It is rebuilt from tiles of Tamil letters. Use all 247 letters, or only the letters of a name or word you type.</p>
@@ -235,36 +252,45 @@ if(navigator.share){$("sh").style.display="";$("sh").onclick=function(){navigato
 </script>
 <script>
 (function(){
-var res=document.getElementById("res"),out=document.getElementById("out");
+var res=$("res"),out=$("out"),S=300,D=170;
 var row=document.createElement("div");row.className="row";
-var btn=document.createElement("button");btn.textContent="🔍 Magic lens";row.appendChild(btn);
-res.insertBefore(row,res.firstChild);
-var box=document.createElement("div");
-box.style.cssText="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:8px;gap:12px;align-items:center;pointer-events:none";
-var z=document.createElement("canvas");z.width=z.height=300;z.style.cssText="width:150px;height:150px;border-radius:50%";
-var big=document.createElement("div");big.style.cssText="font:700 56px 'Noto Sans Tamil',sans-serif;min-width:96px;text-align:center;color:var(--ink)";
-box.appendChild(z);box.appendChild(big);document.body.appendChild(box);
+var btn=document.createElement("button");btn.textContent="🔍 Magic lens";row.appendChild(btn);res.insertBefore(row,res.firstChild);
+function el(tag,css,parent){var e=document.createElement(tag);e.style.cssText=css;parent.appendChild(e);return e}
+var box=el("div","display:none;position:fixed;width:170px;height:170px;z-index:20;pointer-events:none;filter:drop-shadow(0 8px 10px #0007)",document.body);
+var hand=el("div","position:absolute;left:71px;width:28px;height:84px;border-radius:12px;background:linear-gradient(90deg,#3d1f0e,#a0622d 40%,#5a2f14)",box);
+el("div","position:absolute;left:-4px;width:36px;height:16px;border-radius:4px;background:linear-gradient(90deg,#7a560f,#ffe08a,#8a6212)",hand);
+var z=el("canvas","position:absolute;left:0;top:0;width:150px;height:150px;border-radius:50%;border:10px solid #c8962f;box-shadow:inset 0 0 0 3px #6e4b0c,0 0 0 3px #f6d77a",box);
+z.width=z.height=S;
+var big=el("div","position:absolute;right:-22px;top:-8px;min-width:52px;padding:2px 8px;border-radius:14px;background:#7e1428;color:#ffe9b0;border:2px solid #e0b14a;text-align:center;font:700 34px 'Noto Sans Tamil',sans-serif",box);
+var src=document.createElement("canvas");src.width=src.height=S;
+var sc=src.getContext("2d",{willReadFrequently:true}),c=z.getContext("2d");
+// bulging-glass lookup table: centre is magnified, rim is squeezed
+var map=new Int32Array(S*S),R=S/2;
+for(var j=0;j<S;j++)for(var i=0;i<S;i++){var dx=(i-R)/R,dy=(j-R)/R,r2=Math.min(1,dx*dx+dy*dy),f=.68+.32*r2;
+map[j*S+i]=Math.min(S-1,Math.max(0,Math.round(R+dy*f*R)))*S+Math.min(S-1,Math.max(0,Math.round(R+dx*f*R)))}
 var on=false,down=false,cur="";
+function glass(){
+var g=c.createRadialGradient(R,R,R*.55,R,R,R);g.addColorStop(0,"rgba(190,225,255,0)");g.addColorStop(1,"rgba(40,70,100,.45)");
+c.fillStyle=g;c.fillRect(0,0,S,S);
+c.lineCap="round";c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=10;c.beginPath();c.arc(R,R,R*.82,3.5,4.4);c.stroke();
+c.lineWidth=5;c.beginPath();c.arc(R,R,R*.82,.5,.9);c.stroke()}
 function look(e){
 if(!on||!LAST)return;
-var r=out.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*LAST.w,y=(e.clientY-r.top)/r.height*LAST.h;
-var k=out.width/LAST.w,side=96*k,c=z.getContext("2d");
-c.fillStyle=rgb(LAST.bgc);c.fillRect(0,0,300,300);
-c.drawImage(out,x*k-side/2,y*k-side/2,side,side,0,0,300,300);
-c.strokeStyle="#d9622b";c.lineWidth=4;
+var flip=e.clientY<230,cy=e.clientY+(flip?115:-115),r=out.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width*LAST.w,y=(cy-r.top)/r.height*LAST.h,k=out.width/LAST.w,side=96,f=S/side;
+box.style.left=(e.clientX-85)+"px";box.style.top=(cy-85)+"px";box.style.display="block";
+hand.style.top=flip?"-72px":"158px";
+sc.fillStyle=rgb(LAST.bgc);sc.fillRect(0,0,S,S);
+sc.drawImage(out,(x-side/2)*k,(y-side/2)*k,side*k,side*k,0,0,S,S);
 var t=LAST.plan.find(function(p){return x>=p.x&&x<p.x+p.s&&y>=p.y&&y<p.y+p.s});
 cur=t?t.g:"";big.textContent=cur||"–";
-if(t){var f=300/96;c.strokeRect(150+(t.x-x)*f,150+(t.y-y)*f,t.s*f,t.s*f)}
-box.style.display="flex"}
-function say(){
-if(!cur||!window.speechSynthesis)return;
-var u=new SpeechSynthesisUtterance(cur);u.lang="ta-IN";u.rate=.8;
-speechSynthesis.cancel();speechSynthesis.speak(u)}
-btn.onclick=function(){
-on=!on;btn.textContent=on?"✕ Close lens":"🔍 Magic lens";
-out.style.touchAction=on?"none":"";
-if(!on)box.style.display="none";
-else{st("Slide your finger on the picture. Lift it to hear the letter.");out.scrollIntoView({behavior:"smooth"})}};
+if(t){sc.strokeStyle="#ffb300";sc.lineWidth=3;sc.strokeRect(R+(t.x-x)*f,R+(t.y-y)*f,t.s*f,t.s*f)}
+var a=new Uint32Array(sc.getImageData(0,0,S,S).data.buffer),o=c.createImageData(S,S),b=new Uint32Array(o.data.buffer);
+for(var n=0;n<b.length;n++)b[n]=a[map[n]];
+c.putImageData(o,0,0);glass()}
+function say(){if(!cur||!window.speechSynthesis)return;var v=new SpeechSynthesisUtterance(cur);v.lang="ta-IN";v.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(v)}
+btn.onclick=function(){on=!on;btn.textContent=on?"✕ Close lens":"🔍 Magic lens";out.style.touchAction=on?"none":"";
+if(!on)box.style.display="none";else{st("Touch the picture and drag the magnifier. Lift your finger to hear the letter.");out.scrollIntoView({behavior:"smooth",block:"center"})}};
 out.addEventListener("pointerdown",function(e){down=true;look(e)});
 out.addEventListener("pointermove",function(e){if(down||e.pointerType==="mouse")look(e)});
 out.addEventListener("pointerup",function(){down=false;if(on)say()});
