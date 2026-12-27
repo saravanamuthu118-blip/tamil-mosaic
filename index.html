@@ -233,6 +233,44 @@ $("dvid").onclick=function(){if(VB)dl("tamil-mosaic-reveal."+VX,VB)};
 $("lm").onchange=function(){var t=this.value==="text";$("txw").style.display=t?"block":"none";$("tf").value=t?.6:0;$("tv").textContent=t?"0.6":"0";if(t)$("tx").focus()};
 if(navigator.share){$("sh").style.display="";$("sh").onclick=function(){navigator.share({title:document.title,url:location.href}).catch(function(){})}}
 </script>
+<script>
+(function(){
+var res=document.getElementById("res"),out=document.getElementById("out");
+var row=document.createElement("div");row.className="row";
+var btn=document.createElement("button");btn.textContent="🔍 Magic lens";row.appendChild(btn);
+res.insertBefore(row,res.firstChild);
+var box=document.createElement("div");
+box.style.cssText="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:8px;gap:12px;align-items:center;pointer-events:none";
+var z=document.createElement("canvas");z.width=z.height=300;z.style.cssText="width:150px;height:150px;border-radius:50%";
+var big=document.createElement("div");big.style.cssText="font:700 56px 'Noto Sans Tamil',sans-serif;min-width:96px;text-align:center;color:var(--ink)";
+box.appendChild(z);box.appendChild(big);document.body.appendChild(box);
+var on=false,down=false,cur="";
+function look(e){
+if(!on||!LAST)return;
+var r=out.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*LAST.w,y=(e.clientY-r.top)/r.height*LAST.h;
+var k=out.width/LAST.w,side=96*k,c=z.getContext("2d");
+c.fillStyle=rgb(LAST.bgc);c.fillRect(0,0,300,300);
+c.drawImage(out,x*k-side/2,y*k-side/2,side,side,0,0,300,300);
+c.strokeStyle="#d9622b";c.lineWidth=4;
+var t=LAST.plan.find(function(p){return x>=p.x&&x<p.x+p.s&&y>=p.y&&y<p.y+p.s});
+cur=t?t.g:"";big.textContent=cur||"–";
+if(t){var f=300/96;c.strokeRect(150+(t.x-x)*f,150+(t.y-y)*f,t.s*f,t.s*f)}
+box.style.display="flex"}
+function say(){
+if(!cur||!window.speechSynthesis)return;
+var u=new SpeechSynthesisUtterance(cur);u.lang="ta-IN";u.rate=.8;
+speechSynthesis.cancel();speechSynthesis.speak(u)}
+btn.onclick=function(){
+on=!on;btn.textContent=on?"✕ Close lens":"🔍 Magic lens";
+out.style.touchAction=on?"none":"";
+if(!on)box.style.display="none";
+else{st("Slide your finger on the picture. Lift it to hear the letter.");out.scrollIntoView({behavior:"smooth"})}};
+out.addEventListener("pointerdown",function(e){down=true;look(e)});
+out.addEventListener("pointermove",function(e){if(down||e.pointerType==="mouse")look(e)});
+out.addEventListener("pointerup",function(){down=false;if(on)say()});
+out.addEventListener("pointercancel",function(){down=false});
+})();
+</script>
 </body>
 </html>
 
